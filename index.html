@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Carevera — KI-Software für Tagespflege</title>
+<meta name="description" content="Die erste KI-native Software speziell für Tagespflegeeinrichtungen. Fahrtdienst, Dokumentation, SGB XI-Abrechnung. 199€/Monat. GKV-gefördert."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5F0E8;
+  --cream2: #EDE7D9;
+  --ink: #1A1814;
+  --ink2: #3D3830;
+  --ink3: #7A7468;
+  --accent: #2D5A3D;
+  --accent2: #3D7A52;
+  --accent-light: #E8F0EB;
+  --warm: #C4956A;
+  --border: rgba(26,24,20,0.1);
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'Geist', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 48px;
+  background: rgba(245,240,232,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--ink);
+  letter-spacing: -0.3px;
+  text-decoration: none;
+}
+.nav-logo span { color: var(--accent); font-style: italic; }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a {
+  font-size: 13px; font-weight: 400; color: var(--ink3);
+  text-decoration: none; letter-spacing: 0.01em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-cta {
+  font-size: 13px; font-weight: 500;
+  color: white !important;
+  background: var(--accent);
+  padding: 9px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--accent2) !important; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 120px 48px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(45,90,61,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 85% 60%, rgba(196,149,106,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--accent);
+  background: var(--accent-light);
+  border: 1px solid rgba(45,90,61,0.15);
+  padding: 5px 14px; border-radius: 20px;
+  margin-bottom: 32px;
+  opacity: 0; animation: fadeUp 0.6s 0.1s ease forwards;
+}
+.hero-tag::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(52px, 7vw, 96px);
+  line-height: 1.0;
+  letter-spacing: -1px;
+  text-align: center;
+  max-width: 900px;
+  margin-bottom: 28px;
+  opacity: 0; animation: fadeUp 0.7s 0.2s ease forwards;
+}
+.hero h1 em { font-style: italic; color: var(--accent); }
+.hero h1 .line2 { display: block; }
+.hero-sub {
+  font-size: 17px; font-weight: 300; color: var(--ink3);
+  line-height: 1.7; text-align: center; max-width: 520px;
+  margin-bottom: 48px;
+  opacity: 0; animation: fadeUp 0.7s 0.35s ease forwards;
+}
+.hero-actions {
+  display: flex; gap: 14px; align-items: center;
+  opacity: 0; animation: fadeUp 0.7s 0.5s ease forwards;
+}
+.btn-primary {
+  font-size: 14px; font-weight: 500;
+  color: white; background: var(--accent);
+  padding: 13px 28px; border-radius: 7px;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all 0.2s; letter-spacing: 0.01em;
+}
+.btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+.btn-ghost {
+  font-size: 14px; font-weight: 400;
+  color: var(--ink2); background: transparent;
+  padding: 13px 24px; border-radius: 7px;
+  text-decoration: none; border: 1px solid var(--border);
+  transition: all 0.2s;
+}
+.btn-ghost:hover { border-color: var(--ink3); }
+.hero-scroll {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink3); display: flex; flex-direction: column; align-items: center; gap: 8px;
+  opacity: 0; animation: fadeUp 0.7s 0.8s ease forwards;
+}
+.scroll-line {
+  width: 1px; height: 40px; background: linear-gradient(to bottom, var(--ink3), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+/* STATS */
+.stats {
+  padding: 80px 48px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 0;
+  opacity: 0; animation: fadeUp 0.7s 0.1s ease forwards;
+  animation-play-state: paused;
+}
+.stats.visible { animation-play-state: running; }
+.stat-item {
+  padding: 40px 48px;
+  border-right: 1px solid var(--border);
+  text-align: center;
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4vw, 56px);
+  line-height: 1; color: var(--ink);
+  margin-bottom: 8px; letter-spacing: -1px;
+}
+.stat-num span { color: var(--accent); font-style: italic; }
+.stat-label { font-size: 12px; color: var(--ink3); letter-spacing: 0.05em; line-height: 1.5; }
+
+/* SECTION WRAPPER */
+.section { padding: 120px 48px; max-width: 1200px; margin: 0 auto; }
+.section-eyebrow {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 20px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4vw, 56px);
+  line-height: 1.1; letter-spacing: -0.5px;
+  margin-bottom: 20px;
+}
+.section-title em { font-style: italic; color: var(--accent); }
+.section-body { font-size: 16px; color: var(--ink3); line-height: 1.7; max-width: 540px; }
+
+/* PROBLEM */
+.problem { background: var(--ink); color: var(--cream); padding: 120px 48px; }
+.problem-inner { max-width: 1200px; margin: 0 auto; }
+.problem .section-eyebrow { color: var(--warm); }
+.problem .section-title { color: var(--cream); }
+.problem .section-title em { color: var(--warm); }
+.problem .section-body { color: rgba(245,240,232,0.6); }
+.problem-cards {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 1px;
+  margin-top: 64px; background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; overflow: hidden;
+}
+.problem-card {
+  background: rgba(255,255,255,0.02);
+  padding: 40px 36px;
+  transition: background 0.3s;
+}
+.problem-card:hover { background: rgba(255,255,255,0.05); }
+.problem-icon {
+  font-size: 28px; margin-bottom: 20px;
+  width: 52px; height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(196,149,106,0.12); border-radius: 10px;
+}
+.problem-card h3 {
+  font-family: var(--serif); font-size: 22px;
+  color: var(--cream); margin-bottom: 10px; font-weight: 400;
+}
+.problem-card p { font-size: 14px; color: rgba(245,240,232,0.5); line-height: 1.6; }
+
+/* FEATURES */
+.features-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  align-items: center; margin-top: 80px;
+}
+.feature-list { display: flex; flex-direction: column; gap: 0; }
+.feature-item {
+  display: flex; gap: 20px; padding: 28px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.feature-item:first-child { border-top: 1px solid var(--border); }
+.feature-item:hover .feature-num { color: var(--accent); }
+.feature-num {
+  font-family: var(--serif); font-style: italic;
+  font-size: 13px; color: var(--ink3);
+  min-width: 24px; padding-top: 2px;
+  transition: color 0.2s;
+}
+.feature-content h3 {
+  font-size: 16px; font-weight: 500; margin-bottom: 6px;
+  color: var(--ink);
+}
+.feature-content p { font-size: 14px; color: var(--ink3); line-height: 1.6; }
+.feature-visual {
+  background: var(--cream2);
+  border: 1px solid var(--border);
+  border-radius: 16px; padding: 32px;
+  min-height: 420px; display: flex; flex-direction: column; gap: 16px;
+}
+.fv-header {
+  display: flex; align-items: center; gap: 10px;
+  padding-bottom: 16px; border-bottom: 1px solid var(--border);
+}
+.fv-dot { width: 8px; height: 8px; border-radius: 50%; }
+.fv-title { font-size: 12px; font-weight: 500; color: var(--ink3); letter-spacing: 0.06em; text-transform: uppercase; }
+.fv-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; background: white;
+  border-radius: 8px; border: 1px solid var(--border);
+}
+.fv-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 600; flex-shrink: 0;
+}
+.fv-info { flex: 1; }
+.fv-name { font-size: 12px; font-weight: 500; color: var(--ink); }
+.fv-sub { font-size: 11px; color: var(--ink3); }
+.fv-tag {
+  font-size: 10px; font-weight: 500; padding: 2px 8px;
+  border-radius: 4px;
+}
+.fv-ki {
+  background: var(--accent-light); border: 1px solid rgba(45,90,61,0.15);
+  border-radius: 10px; padding: 14px 16px; margin-top: 4px;
+}
+.fv-ki-label { font-size: 10px; font-weight: 500; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+.fv-ki-text { font-size: 12px; color: var(--ink2); line-height: 1.6; }
+
+/* PRICING */
+.pricing { background: var(--cream2); padding: 120px 48px; }
+.pricing-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+.pricing-card {
+  background: white; border: 1px solid var(--border);
+  border-radius: 20px; padding: 56px 64px; margin-top: 56px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px; text-align: left;
+  box-shadow: 0 4px 40px rgba(26,24,20,0.06);
+}
+.price-main .label { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); margin-bottom: 16px; }
+.price-amount {
+  font-family: var(--serif); font-size: 72px; line-height: 1;
+  letter-spacing: -2px; color: var(--ink); margin-bottom: 6px;
+}
+.price-amount sup { font-size: 28px; vertical-align: top; margin-top: 12px; }
+.price-period { font-size: 13px; color: var(--ink3); margin-bottom: 28px; }
+.price-foerder {
+  background: var(--accent-light); border: 1px solid rgba(45,90,61,0.15);
+  border-radius: 8px; padding: 14px 16px;
+}
+.price-foerder-label { font-size: 11px; font-weight: 500; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+.price-foerder-text { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+.price-features { padding-top: 8px; }
+.price-features h3 {
+  font-family: var(--serif); font-size: 22px;
+  margin-bottom: 24px; font-weight: 400;
+}
+.price-feature {
+  display: flex; gap: 12px; align-items: flex-start;
+  margin-bottom: 14px; font-size: 14px; color: var(--ink2);
+}
+.price-feature::before {
+  content: '✓'; color: var(--accent); font-weight: 600;
+  font-size: 13px; flex-shrink: 0; margin-top: 1px;
+}
+.pricing-cta {
+  display: block; width: 100%; margin-top: 32px;
+  font-size: 15px; font-weight: 500; color: white;
+  background: var(--accent); padding: 16px;
+  border-radius: 9px; text-align: center;
+  text-decoration: none; transition: background 0.2s;
+}
+.pricing-cta:hover { background: var(--accent2); }
+
+/* COMPARISON */
+.comparison { padding: 120px 48px; }
+.comparison-inner { max-width: 800px; margin: 0 auto; }
+.comp-table {
+  margin-top: 56px; border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden;
+}
+.comp-header {
+  display: grid; grid-template-columns: 2fr 1fr 1fr;
+  background: var(--ink); color: var(--cream); padding: 20px 28px;
+}
+.comp-header span { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; }
+.comp-header span:not(:first-child) { text-align: center; }
+.comp-header span.you { color: var(--warm); }
+.comp-row {
+  display: grid; grid-template-columns: 2fr 1fr 1fr;
+  padding: 16px 28px; border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+.comp-row:last-child { border-bottom: none; }
+.comp-row:nth-child(even) { background: rgba(26,24,20,0.02); }
+.comp-label { font-size: 13px; color: var(--ink2); }
+.comp-val { text-align: center; font-size: 13px; }
+.comp-val.good { color: var(--accent); font-weight: 500; }
+.comp-val.bad { color: #B85C38; }
+.comp-val.mid { color: var(--ink3); }
+
+/* TESTIMONIAL */
+.testimonial { background: var(--accent); padding: 100px 48px; text-align: center; }
+.testimonial-inner { max-width: 700px; margin: 0 auto; }
+.quote {
+  font-family: var(--serif); font-size: clamp(26px, 3.5vw, 40px);
+  color: white; line-height: 1.3; font-style: italic;
+  margin-bottom: 28px; letter-spacing: -0.3px;
+}
+.quote-author { font-size: 13px; color: rgba(255,255,255,0.6); letter-spacing: 0.06em; }
+
+/* CTA */
+.cta-section {
+  padding: 140px 48px; text-align: center;
+  background: var(--cream);
+}
+.cta-section .section-title { max-width: 700px; margin: 0 auto 16px; }
+.cta-section .section-body { max-width: 480px; margin: 0 auto 48px; text-align: center; }
+.cta-group { display: flex; gap: 14px; justify-content: center; }
+
+/* FOOTER */
+footer {
+  padding: 48px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-logo { font-family: var(--serif); font-size: 18px; }
+.footer-logo span { font-style: italic; color: var(--accent); }
+.footer-links { display: flex; gap: 28px; }
+.footer-links a { font-size: 12px; color: var(--ink3); text-decoration: none; }
+.footer-copy { font-size: 12px; color: var(--ink3); }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 1; transform: scaleY(1); }
+  50% { opacity: 0.4; transform: scaleY(0.7); }
+}
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  .hero { padding: 100px 24px 60px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat-item { border-bottom: 1px solid rgba(245,240,232,0.1); }
+  .section { padding: 80px 24px; }
+  .features-grid { grid-template-columns: 1fr; }
+  .problem-cards { grid-template-columns: 1fr; }
+  .pricing { padding: 80px 24px; }
+  .pricing-card { grid-template-columns: 1fr; padding: 36px 28px; gap: 36px; }
+  .comparison { padding: 80px 24px; }
+  .cta-section { padding: 80px 24px; }
+  footer { flex-direction: column; gap: 20px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Care<span>vera</span></a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#pricing">Preise</a>
+    <a href="#vergleich">Vergleich</a>
+    <a href="https://tagespilot.vercel.app" class="nav-cta">Demo ansehen →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-tag">KI-Software für Tagespflege</div>
+  <h1>
+    Tagespflege,
+    <em>neu gedacht.</em>
+    <span class="line2">KI-nativ. Gefördert.</span>
+  </h1>
+  <p class="hero-sub">
+    Die erste Software speziell für Tagespflegeeinrichtungen —
+    mit KI-Dokumentation, automatischer Tourenplanung und SGB XI-Abrechnung.
+    Finanziert durch die GKV.
+  </p>
+  <div class="hero-actions">
+    <a href="https://tagespilot.vercel.app" class="btn-primary">Demo kostenlos testen</a>
+    <a href="#features" class="btn-ghost">Mehr erfahren</a>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats reveal">
+  <div class="stat-item">
+    <div class="stat-num">7.<span>184</span></div>
+    <div class="stat-label">Tagespflegeeinrichtungen<br>in Deutschland</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num"><span>12</span>k€</div>
+    <div class="stat-label">GKV-Förderung<br>pro Einrichtung</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">+<span>10</span>%</div>
+    <div class="stat-label">Marktwachstum<br>pro Jahr</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num"><span>0</span></div>
+    <div class="stat-label">KI-native Konkurrenten<br>am Markt</div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="problem-inner">
+    <p class="section-eyebrow reveal">Das Problem</p>
+    <h2 class="section-title reveal">40 Jahre alte Software.<br><em>Täglich eingesetzt.</em></h2>
+    <p class="section-body reveal">Tagespflegeleitungen verbringen Stunden mit Papierarbeit, WhatsApp-Koordination und fehleranfälliger Excel-Abrechnung — weil es keine Alternative gab. Bis jetzt.</p>
+    <div class="problem-cards">
+      <div class="problem-card reveal">
+        <div class="problem-icon">🚐</div>
+        <h3>Fahrtdienst per WhatsApp</h3>
+        <p>Tägliche Abholrouten werden manuell koordiniert. Krankmeldungen bedeuten stundenlange Umplanung per Telefon.</p>
+      </div>
+      <div class="problem-card reveal reveal-delay-1">
+        <div class="problem-icon">📋</div>
+        <h3>Dokumentation auf Papier</h3>
+        <p>Pflegekräfte tippen Protokolle manuell — 30 bis 45 Minuten täglich, die für die Betreuung fehlen.</p>
+      </div>
+      <div class="problem-card reveal reveal-delay-2">
+        <div class="problem-icon">🧾</div>
+        <h3>Abrechnung mit Excel</h3>
+        <p>SGB XI-Tagessätze, Entlastungsbeträge und GKV-Einreichung per Hand — mit ~8% Fehlerquote.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <p class="section-eyebrow reveal">Die Lösung</p>
+  <h2 class="section-title reveal">Alles in <em>einem System.</em><br>Mit echter KI.</h2>
+  <div class="features-grid">
+    <div class="feature-list reveal">
+      <div class="feature-item">
+        <span class="feature-num">01</span>
+        <div class="feature-content">
+          <h3>KI-Tourenplanung</h3>
+          <p>Tägliche Abholrouten automatisch optimiert. Krankmeldung eingeben — KI plant sofort neu. Spart 45 Min täglich.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-num">02</span>
+        <div class="feature-content">
+          <h3>Sprachdokumentation</h3>
+          <p>Kurz einsprechen was passiert ist — KI schreibt ein vollständiges, MDK-konformes Tagesprotokoll in Sekunden.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-num">03</span>
+        <div class="feature-content">
+          <h3>Automatische Abrechnung</h3>
+          <p>SGB XI-Tagessätze, Entlastungsbeträge, GKV-Einreichung — vollständig automatisiert. Fehlerquote nahe null.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-num">04</span>
+        <div class="feature-content">
+          <h3>Angehörigen-Updates</h3>
+          <p>KI erstellt täglich automatisch eine Kurznachricht an Angehörige: wie war der Tag, was wurde gegessen.</p>
+        </div>
+      </div>
+    </div>
+    <div class="feature-visual reveal reveal-delay-1">
+      <div class="fv-header">
+        <div class="fv-dot" style="background:#2D5A3D"></div>
+        <span class="fv-title">KI-Dokumentation</span>
+      </div>
+      <div style="font-size:12px;color:var(--ink3);margin-bottom:4px;font-weight:500">Gäste heute</div>
+      <div class="fv-row">
+        <div class="fv-avatar" style="background:#E8F0EB;color:#2D5A3D">HM</div>
+        <div class="fv-info">
+          <div class="fv-name">Hildegard Meier</div>
+          <div class="fv-sub">PG 3 · Weichkost · 08:15 Uhr</div>
+        </div>
+        <span class="fv-tag" style="background:#E8F0EB;color:#2D5A3D">Anwesend</span>
+      </div>
+      <div class="fv-row">
+        <div class="fv-avatar" style="background:#FFF3EA;color:#C4956A">EH</div>
+        <div class="fv-info">
+          <div class="fv-name">Erna Hoffmann</div>
+          <div class="fv-sub">PG 4 · Diabetiker · 08:00 Uhr</div>
+        </div>
+        <span class="fv-tag" style="background:#FFF3EA;color:#C4956A">Erwartet</span>
+      </div>
+      <div class="fv-ki">
+        <div class="fv-ki-label">✦ KI-Protokoll generiert</div>
+        <div class="fv-ki-text">Hildegard Meier (PG 3) nahm aktiv an der Morgenrunde teil. Alle Mahlzeiten vollständig eingenommen. Blutdruck 128/82 — unauffällig. Mobilität mit Rollstuhl stabil.</div>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:auto">
+        <div style="flex:1;height:4px;background:var(--accent);border-radius:2px;opacity:0.3"></div>
+        <div style="flex:3;height:4px;background:var(--accent);border-radius:2px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-inner">
+    <p class="section-eyebrow reveal">Preise</p>
+    <h2 class="section-title reveal">Einfach. <em>Transparent.</em></h2>
+    <p class="section-body reveal" style="margin:0 auto;text-align:center">Ein Plan. Alles inklusive. Und die GKV-Förderung deckt die Kosten für über 5 Jahre.</p>
+    <div class="pricing-card reveal">
+      <div class="price-main">
+        <div class="label">Monatlich, jährlich kündbar</div>
+        <div class="price-amount"><sup>€</sup>199</div>
+        <div class="price-period">pro Einrichtung · Monat</div>
+        <div class="price-foerder">
+          <div class="price-foerder-label">GKV-Förderung § 8 SGB XI</div>
+          <div class="price-foerder-text">Bis zu 12.000€ von der Pflegekasse — deckt Carevera für über <strong>5 Jahre</strong>. Wir helfen beim Antrag.</div>
+        </div>
+        <a href="mailto:hallo@carevera.de" class="pricing-cta">Jetzt kostenlos starten →</a>
+      </div>
+      <div class="price-features">
+        <h3>Alles was Sie brauchen</h3>
+        <div class="price-feature">KI-Tourenplanung & Fahrtdienst</div>
+        <div class="price-feature">KI-Sprachdokumentation (MDK-konform)</div>
+        <div class="price-feature">Automatische SGB XI-Abrechnung</div>
+        <div class="price-feature">Angehörigen-Kommunikation</div>
+        <div class="price-feature">Gästeverwaltung & Pflegegrade</div>
+        <div class="price-feature">TI-Integration & eRezept</div>
+        <div class="price-feature">Unbegrenzte Nutzer & Gäste</div>
+        <div class="price-feature">Persönlicher Onboarding-Support</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="comparison reveal" id="vergleich">
+  <div class="comparison-inner">
+    <p class="section-eyebrow">Vergleich</p>
+    <h2 class="section-title">Carevera vs. <em>Komda</em></h2>
+    <div class="comp-table">
+      <div class="comp-header">
+        <span>Kriterium</span>
+        <span>Komda</span>
+        <span class="you">Carevera</span>
+      </div>
+      <div class="comp-row">
+        <span class="comp-label">Kosten Jahr 1</span>
+        <span class="comp-val bad">~25.600€</span>
+        <span class="comp-val good">2.388€</span>
+      </div>
+      <div class="comp-row">
+        <span class="comp-label">Kosten ab Jahr 2</span>
+        <span class="comp-val bad">7.200€/Jahr</span>
+        <span class="comp-val good">2.388€/Jahr</span>
+      </div>
+      <div class="comp-row">
+        <span class="comp-label">GKV-Förderung deckt</span>
+        <span class="comp-val bad">~20 Monate</span>
+        <span class="comp-val good">60+ Monate</span>
+      </div>
+      <div class="comp-row">
+        <span class="comp-label">KI-Dokumentation</span>
+        <span class="comp-val bad">Nein</span>
+        <span class="comp-val good">Ja, vollständig</span>
+      </div>
+      <div class="comp-row">
+        <span class="comp-label">Cloud-native</span>
+        <span class="comp-val bad">Nein (Windows)</span>
+        <span class="comp-val good">Ja</span>
+      </div>
+      <div class="comp-row">
+        <span class="comp-label">Angehörigen-App</span>
+        <span class="comp-val bad">Nein</span>
+        <span class="comp-val good">Ja, automatisch</span>
+      </div>
+      <div class="comp-row">
+        <span class="comp-label">Einführungszeit</span>
+        <span class="comp-val bad">4–8 Wochen</span>
+        <span class="comp-val good">1 Tag</span>
+      </div>
+      <div class="comp-row">
+        <span class="comp-label">Software-Alter</span>
+        <span class="comp-val bad">40+ Jahre</span>
+        <span class="comp-val good">2026, KI-nativ</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="testimonial">
+  <div class="testimonial-inner reveal">
+    <p class="quote">"Was früher ein halber Tag Papierkram war, erledigt Carevera in Minuten. Die Pflegekräfte haben endlich wieder Zeit für das was zählt."</p>
+    <p class="quote-author">— Pilot-Einrichtung, Nordrhein-Westfalen</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <p class="section-eyebrow reveal" style="text-align:center">Jetzt starten</p>
+  <h2 class="section-title reveal">Bereit für die<br><em>nächste Generation</em> Tagespflege?</h2>
+  <p class="section-body reveal">Wir helfen beim GKV-Förderantrag und onboarden Ihre Einrichtung in einem Tag. Kostenlos testen, kein Risiko.</p>
+  <div class="cta-group reveal">
+    <a href="https://tagespilot.vercel.app" class="btn-primary">Demo kostenlos testen</a>
+    <a href="mailto:hallo@carevera.de" class="btn-ghost">Kontakt aufnehmen</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Care<span>vera</span></div>
+  <div class="footer-links">
+    <a href="#">Impressum</a>
+    <a href="#">Datenschutz</a>
+    <a href="mailto:hallo@carevera.de">hallo@carevera.de</a>
+  </div>
+  <div class="footer-copy">© 2026 Carevera</div>
+</footer>
+
+<script>
+// Intersection observer for scroll reveals
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(el => {
+    if (el.isIntersecting) {
+      el.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
